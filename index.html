@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nolde - Freshly Baked Everyday.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #FF85A2;
+            --dark-pink: #EF476F;
+            --light-pink: #FFF0F3;
+            --whatsapp-green: #25D366;
+            --text-dark: #2D3436;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* 1. STICKY NAVIGATION */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-pink);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .nav-menu {
+            display: none; /* Desktop Only */
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            margin-left: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-menu a:hover { color: var(--primary-pink); }
+
+        .btn-wa-nav {
+            background: var(--whatsapp-green);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* 2. HERO SECTION */
+        .hero {
+            padding: 100px 0 80px;
+            background: var(--light-pink);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--dark-pink);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero p { 
+            font-size: 1.2rem; 
+            margin-bottom: 35px; 
+            max-width: 600px; 
+            margin-left: auto; 
+            margin-right: auto;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-b2c { background: var(--dark-pink); color: white; }
+        .btn-b2b { border: 2px solid var(--dark-pink); color: var(--dark-pink); }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(239, 71, 111, 0.3); }
+
+        /* 3. PRODUCT SHOWCASE */
+        section { padding: 80px 0; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.2rem; font-weight: 700; color: var(--dark-pink); }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 1px solid #fce4ec;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover { border-color: var(--primary-pink); transform: translateY(-5px); }
+        .card h3 { margin-bottom: 10px; color: var(--text-dark); }
+
+        /* 4. VALUE PROPOSITION */
+        .value-section { background: var(--light-pink); }
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .value-box {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+
+        .value-box h3 { color: var(--dark-pink); margin-bottom: 20px; font-size: 1.5rem; }
+        .value-box ul { list-style: none; }
+        .value-box li { margin-bottom: 12px; position: relative; padding-left: 25px; }
+        .value-box li::before { content: "✔"; position: absolute; left: 0; color: var(--whatsapp-green); font-weight: bold; }
+
+        /* 5. TESTIMONI / SOCIAL PROOF */
+        .testi-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px dashed var(--primary-pink);
+        }
+
+        /* 6. FAQ */
+        .faq-container { max-width: 750px; margin: 0 auto; }
+        .faq-item { margin-bottom: 20px; background: #fff; padding: 25px; border-radius: 15px; border: 1px solid #f0f0f0; }
+        .faq-item b { color: var(--dark-pink); display: block; margin-bottom: 8px; font-size: 1.1rem; }
+
+        /* 7. FOOTER & FINAL CTA */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 80px 0 40px;
+        }
+
+        .btn-wa-large {
+            background: var(--whatsapp-green);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 50px;
+            font-size: 1.3rem;
+            transition: 0.3s;
+        }
+
+        .btn-wa-large:hover { background: #1eb954; transform: scale(1.05); }
+
+        .footer-info {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 40px;
+            font-size: 0.95rem;
+        }
+
+        /* RESPONSIVE */
+        @media (min-width: 768px) {
+            .nav-menu { display: flex; align-items: center; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .section-title h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo">nolde.</a>
+            <div class="nav-menu">
+                <a href="#produk">Produk</a>
+                <a href="#mitra">Paket</a>
+                <a href="#faq">FAQ</a>
+                <a href="https://wa.me/6285952778324?text=Halo%20Nolde,%20saya%20ingin%20tanya%20tentang%20menunya." class="btn-wa-nav">Order via Whatsapp</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Freshly baked everyday.</h1>
+            <p>Premium Homemade Cakes & Pastry.</p>
+            <div class="hero-btns">
+                <a href="https://wa.me/6285952778324?text=Halo%20Nolde,%20saya%20mau%20pesan%20kue%20satuan%20ya." class="btn btn-b2c">Pesan Satuan</a>
+                <a href="https://wa.me/6285952778324?text=Halo%20Nolde,%20saya%20tertarik%20untuk%20kerjasama." class="btn btn-b2b">Gabung Reseller</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="produk">
+        <div class="container">
+            <div class="section-title">
+                <h2>The Stars</h2>
+            </div>
+            <div class="product-grid">
+                <div class="card">
+                    <h3>Croissant</h3>
+                    <p>Tekstur berlapis, renyah, dan kaya akan butter premium.</p>
+                </div>
+                <div class="card">
+                    <h3>Banana Cake</h3>
+                    <p>Lembut dan manis alami dengan potongan pisang pilihan.</p>
+                </div>
+                <div class="card">
+                    <h3>Cheesecake</h3>
+                    <p>Creamy di dalam, smoky di luar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mitra" class="value-section">
+        <div class="container">
+            <div class="value-grid">
+                <div class="value-box">
+                    <h3>Untuk Kamu</h3>
+                    <ul>
+                        <li>Harga sangat ramah mahasiswa</li>
+                        <li>Pengiriman cepat & aman</li>
+                        <li>Kualitas rasa yang konsisten</li>
+                    </ul>
+                </div>
+                <div class="value-box">
+                    <h3>Untuk Bisnis</h3>
+                    <ul>
+                        <li>Harga khusus grosir & reseller</li>
+                        <li>Suplai rutin untuk kafe/kantor</li>
+                        <li>Margin keuntungan yang tinggi</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Apa Kata Mereka?</h2>
+            </div>
+            <div class="testi-container">
+                <p style="font-size: 1.0rem; font-style: italic;">"Nolde beneran pas banget buat nemenin deadline nugas di kampus. Croissant-nya juara!"</p>
+                <p style="font-size: 1.0rem; margin-top: 20px; font-weight: 600; color: var(--dark-pink);">- Mahasiswa di Pekalongan</p>
+            </div>
+        </div>
+    </section>
+    <section id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sering Ditanyakan</h2>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <b>Apakah bisa kirim ke luar kota?</b>
+                    <p>Bisa! Kami menggunakan jasa pengiriman satu hari sampai dengan packing ekstra aman.</p>
+                </div>
+                <div class="faq-item">
+                    <b>Berapa minimal order harga grosir?</b>
+                    <p>Minimal pemesanan hanya 10 pcs untuk mendapatkan harga grosir</p>
+                </div>
+                <div class="faq-item">
+                    <b>Tahan berapa lama di dalam kulkas?</b>
+                    <p>Produk kami tetap lezat hingga 5 hari jika disimpan di dalam kulkas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2 style="font-size: 2.0rem; margin-bottom: 15px;">Siap Menikmati Nolde?</h2>
+            <p style="margin-bottom: 40px; opacity: 0.8;">Klik tombol di bawah untuk terhubung langsung dengan tim kami via WhatsApp.</p>
+            
+            <a href="https://wa.me/6285952778324?text=Halo%20Nolde,%20saya%20ingin%20order!" class="btn-wa-large">Chat WhatsApp</a>
+            
+            <div class="footer-info">
+                <p><strong>Lokasi:</strong> Pekalongan, Jawa Tengah, Indonesia</p>
+                <p style="margin: 8px 0;">
+                    <strong>Instagram:</strong> 
+                    <a href="https://instagram.com/nidakfhs" target="_blank" style="color: var(--primary-pink); text-decoration: none;"> @nidakfhs</a>
+                </p>
+                <p style="opacity: 0.5; font-size: 0.8rem; margin-top: 30px;">
+                    &copy; 2026 Nolde Culinary. Freshly Baked with Love.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
